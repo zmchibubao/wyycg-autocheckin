@@ -1,10 +1,7 @@
 name: 网易云游戏每日签到
 
 on:
-  # 手动触发（用于测试）
   workflow_dispatch:
-
-  # 每日定时触发：北京时间 10:05（UTC 02:05）
   schedule:
     - cron: '5 2 * * *'
 
@@ -16,12 +13,12 @@ jobs:
 
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 配置 Python 环境
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.13'
           cache: 'pip'
 
       - name: 安装依赖
