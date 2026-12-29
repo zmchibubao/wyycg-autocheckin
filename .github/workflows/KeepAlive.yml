@@ -2,7 +2,6 @@ name: 保活（防止 Actions 被暂停）
 
 on:
   workflow_dispatch:
-  # 每月 1 号 UTC 00:00 触发一次
   schedule:
     - cron: '0 0 1 * *'
 
@@ -12,15 +11,14 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write   # 需要写权限以便 push
+      contents: write
 
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 写入随机 UUID（避免 Actions 因无提交被暂停）
-        run: |
-          echo $(cat /proc/sys/kernel/random/uuid) > UUID.txt
+        run: echo $(cat /proc/sys/kernel/random/uuid) > UUID.txt
 
       - name: 提交并推送
         run: |
